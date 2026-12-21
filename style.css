@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #fff8f0; color: #333; padding-bottom: 4.5rem; }
+header { background: #e07a2f; color: #fff; text-align: center; }
+header h1 { margin: 0; padding: .7rem; font-size: 1.4rem; }
+main { max-width: 32rem; margin: auto; padding: 0 1rem; }
+nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #fff; border-top: 1px solid #ddd; }
+nav a { flex: 1; text-align: center; padding: 1rem 0; text-decoration: none; color: #333; }
+nav a[aria-current] { color: #e07a2f; font-weight: bold; }
+button { font: inherit; padding: .5rem 1rem; border: 0; border-radius: .5rem; background: #e07a2f; color: #fff; cursor: pointer; }
+.marcador { display: flex; justify-content: space-between; }
+#tablero { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-bottom: 1rem; }
+#tablero button { aspect-ratio: 1; padding: 0; font-size: clamp(1.1rem, 6vw, 2rem); background: #fde3c8; }
+#tablero button[aria-pressed="true"] { outline: 3px solid #e07a2f; background: #f7c08a; }
+#fin { font-weight: bold; }
+.codigo { font-size: 1.3rem; letter-spacing: .1em; }
+.animal { background: #fff; border-radius: .7rem; padding: .7rem; margin-bottom: 1rem; box-shadow: 0 1px 4px #0002; }
+.animal img { width: 100%; border-radius: .5rem; }
