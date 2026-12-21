@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e07a2f">
+<title>Gatos Cártama</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🐾 Gatos Cártama</h1></header>
+
+<main>
+  <section id="jugar">
+    <h2>Tres Bigotes</h2>
+    <p>Intercambia dos fichas vecinas para hacer líneas de tres.</p>
+    <p class="marcador"><span>Puntos: <b id="puntos">0</b></span> <span>Movimientos: <b id="quedan">0</b></span></p>
+    <div id="tablero" role="grid" aria-label="Tablero"></div>
+    <p id="fin" hidden></p>
+    <button id="nueva">Nueva partida</button>
+  </section>
+
+  <section id="adoptar" hidden>
+    <h2>Adopta</h2>
+    <div id="animales"></div>
+  </section>
+
+  <section id="donar" hidden>
+    <h2>Dona</h2>
+    <p>Todo lo que dones va al veterinario, a los tratamientos y a las castraciones de los gatos y perros.</p>
+    <h3>Bizum</h3>
+    <ol>
+      <li>Abre la app de tu banco y entra en <b>Bizum</b>.</li>
+      <li>Elige <b>Donar a una ONG</b>.</li>
+      <li>Escribe el código <b class="codigo">12125</b> <button id="copiar">Copiar</button></li>
+      <li>Pon la cantidad y confirma.</li>
+    </ol>
+    <h3>PayPal</h3>
+    <p>Próximamente.</p>
+  </section>
+</main>
+
+<nav>
+  <a href="#jugar">🎮 Jugar</a>
+  <a href="#adoptar">🏠 Adoptar</a>
+  <a href="#donar">❤️ Donar</a>
+</nav>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
