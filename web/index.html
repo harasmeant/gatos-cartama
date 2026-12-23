@@ -3,22 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e07a2f">
-<title>Gatos Cártama</title>
+<meta name="theme-color" content="#a9cdb3">
+<title>7 Vidas Coín</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono.svg">
+<link rel="apple-touch-icon" href="icono.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>🐾 Gatos Cártama</h1></header>
+<header><h1><img src="logo.png" alt=""> 7 Vidas Coín</h1></header>
 
 <main>
+  <p id="barra">⚡ Energía: <b id="energia">0</b></p>
+  <div id="cartel" class="cartel" role="status" hidden>
+    <p><b>⚡ Te has quedado sin energía</b></p>
+    <p>Dona lo que quieras y consigue <b>10 energías</b>. El dinero llega directo a la asociación, para salvar la vida de animales indefensos.</p>
+    <p><a class="boton" href="#donar">❤️ Donar y conseguir energía</a></p>
+    <div id="video" hidden>
+      <!-- OJO: las normas de Google prohíben este tipo de texto junto a sus anuncios; ver "Anuncios" en el README antes de activarlos -->
+      <p>También puedes ver un vídeo, cuyos beneficios irán íntegros a salvar la vida de animales indefensos.</p>
+      <button id="ver">▶ Ver vídeo (+1 energía)</button>
+    </div>
+    <p>Si no, mañana tendrás 3 energías nuevas.</p>
+  </div>
+
   <section id="jugar">
+    <h2>Juegos</h2>
+    <ul class="menu">
+      <li><a href="#sudoku"><b>Sudoku de Gatitos</b> Rellena el tablero sin repetir número</a></li>
+      <li><a href="#salto"><b>Salto Gatuno</b> Cruza la carretera sin que te pillen</a></li>
+      <li><a href="#teclas"><b>Teclas Gatunas</b> Toca música clásica con las patitas</a></li>
+      <li><a href="#ordena"><b>Ordena Gatitos</b> Junta los gatos del mismo color</a></li>
+      <li><a href="#tres"><b>Tres Bigotes</b> Une tres fichas en línea</a></li>
+    </ul>
+  </section>
+
+  <section id="sudoku" class="juego" hidden>
+    <a href="#jugar">← Juegos</a>
+    <h2>Sudoku de Gatitos</h2>
+    <p class="fila" role="group" aria-label="Nueva partida">
+      <button data-huecos="38">Fácil</button> <button data-huecos="46">Medio</button> <button data-huecos="53">Difícil</button>
+    </p>
+    <p class="marcador"><span id="su-nivel"></span> <span>Fallos: <b id="su-fallos">0</b></span></p>
+    <div id="su-tablero" role="group" aria-label="Sudoku"></div>
+    <p id="su-aviso" class="aviso" role="status"></p>
+    <div id="su-numeros" role="group" aria-label="Números"></div>
+  </section>
+
+  <section id="salto" class="juego" hidden>
+    <a href="#jugar">← Juegos</a>
+    <h2>Salto Gatuno</h2>
+    <p class="marcador"><span>Nivel: <b id="sa-nivel">1</b></span> <span>Vidas: <b id="sa-vidas">3</b></span></p>
+    <canvas id="sa-lienzo" width="540" height="660" role="img" aria-label="Carretera que el gato tiene que cruzar"></canvas>
+    <p id="sa-aviso" class="aviso" role="status">Usa los botones o las flechas del teclado.</p>
+    <p class="fila">
+      <button data-mover="-1,0" aria-label="Izquierda">◀</button> <button data-mover="0,-1" aria-label="Adelante">▲</button>
+      <button data-mover="0,1" aria-label="Atrás">▼</button> <button data-mover="1,0" aria-label="Derecha">▶</button>
+    </p>
+    <button id="sa-nueva">Nueva partida</button>
+  </section>
+
+  <section id="teclas" class="juego" hidden>
+    <a href="#jugar">← Juegos</a>
+    <h2>Teclas Gatunas</h2>
+    <p>Toca las teclas en orden, de abajo arriba, sin que se escape ninguna. Con teclado: D, F, J y K.</p>
+    <ul id="te-canciones" class="menu"></ul>
+    <div id="te-compra" class="cartel" role="status" hidden>
+      <p><b>🔒 <span id="te-titulo"></span></b></p>
+      <p>Las canciones largas hay que comprarlas. Los beneficios irán íntegros a la asociación, para ayudar a los animales.</p>
+      <p>La compra todavía no está disponible.</p>
+    </div>
+    <p id="te-aviso" class="aviso" role="status">Elige una canción.</p>
+    <canvas id="te-lienzo" width="480" height="640" role="img" aria-label="Teclas que caen en cuatro columnas"></canvas>
+  </section>
+
+  <section id="ordena" class="juego" hidden>
+    <a href="#jugar">← Juegos</a>
+    <h2>Ordena Gatitos</h2>
+    <p>Toca una cesta y luego otra para pasar al gato de arriba. Solo se juntan gatos del mismo color.</p>
+    <p class="marcador"><span>Nivel: <b id="or-nivel">1</b></span> <span>Movimientos: <b id="or-movs">0</b></span></p>
+    <div id="or-cestas" role="group" aria-label="Cestas"></div>
+    <p id="or-aviso" class="aviso" role="status"></p>
+    <p class="fila"><button id="or-reiniciar">Reiniciar nivel</button> <button id="or-siguiente" hidden>Siguiente nivel</button></p>
+  </section>
+
+  <section id="tres" class="juego" hidden>
+    <a href="#jugar">← Juegos</a>
     <h2>Tres Bigotes</h2>
     <p>Intercambia dos fichas vecinas para hacer líneas de tres.</p>
     <p class="marcador"><span>Puntos: <b id="puntos">0</b></span> <span>Movimientos: <b id="quedan">0</b></span></p>
     <div id="tablero" role="grid" aria-label="Tablero"></div>
-    <p id="fin" hidden></p>
+    <div id="fin" hidden>
+      <p role="status"></p>
+      <p><a class="boton" href="#donar">❤️ Ayuda a los gatos de verdad</a></p>
+    </div>
     <button id="nueva">Nueva partida</button>
   </section>
 
@@ -34,11 +112,24 @@
     <ol>
       <li>Abre la app de tu banco y entra en <b>Bizum</b>.</li>
       <li>Elige <b>Donar a una ONG</b>.</li>
-      <li>Escribe el código <b class="codigo">12125</b> <button id="copiar">Copiar</button></li>
+      <li>Escribe el código <b class="codigo">12125</b> <button data-copiar="12125">Copiar</button></li>
       <li>Pon la cantidad y confirma.</li>
     </ol>
     <h3>PayPal</h3>
-    <p>Próximamente.</p>
+    <p><a class="boton" href="https://www.paypal.com/donate/?business=asociacionfelina7vidascoin%40gmail.com&amp;currency_code=EUR" target="_blank" rel="noopener">Donar con PayPal</a></p>
+    <p>O envíalo desde tu PayPal a <b class="dato">asociacionfelina7vidascoin@gmail.com</b> <button data-copiar="asociacionfelina7vidascoin@gmail.com">Copiar</button></p>
+    <h3>Teaming: 1 € al mes</h3>
+    <p><a class="boton" href="https://www.teaming.net/asociacionfelina7vidascoin" target="_blank" rel="noopener">Unirme al grupo</a></p>
+    <h3>Transferencia (Unicaja)</h3>
+    <p><b class="dato">ES05 2103 3012 0900 3002 6445</b> <button data-copiar="ES0521033012090030026445">Copiar</button></p>
+    <p>BIC: UCJAES2M</p>
+    <p>Donas directamente a la <a href="https://asociacionfelina7vidascoin.org" target="_blank" rel="noopener">Asociación Felina 7 Vidas Coín</a>.</p>
+    <div class="cartel">
+      <p><b>⚡ ¿Ya has donado?</b></p>
+      <p id="gracias" role="status">Confiamos en ti: pulsa el botón y recibe 10 energías para jugar.</p>
+      <button id="donado">Ya he donado (+10 energías)</button>
+    </div>
+    <p><a href="legal.html">Aviso legal y privacidad</a></p>
   </section>
 </main>
 

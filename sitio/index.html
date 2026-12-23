@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asociación Felina 7 Vidas Coín | Gatos callejeros y adopción</title>
+<meta name="description" content="Asociación sin ánimo de lucro que cuida de los gatos callejeros de Coín (Málaga) y les busca un hogar. Adopta, dona o hazte voluntario.">
+<meta name="theme-color" content="#a9cdb3">
+<link rel="icon" href="icono.svg">
+<style>
+:root { --verde: #a9cdb3; --claro: #d6e6db; --oscuro: #2c6142; --tinta: #1f2a24; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font: 1.1rem/1.6 "Open Sans", "Noto Sans", system-ui, sans-serif; color: var(--tinta); }
+header { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 2px solid var(--verde); }
+header div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem 1.5rem; padding: .6rem 1.2rem; max-width: 66rem; margin: auto; }
+nav { display: flex; gap: 1.2rem; }
+a { color: var(--oscuro); }
+nav a, .marca { text-decoration: none; }
+.marca { font-weight: 700; }
+section > div, footer > div { max-width: 66rem; margin: auto; padding: 3.5rem 1.2rem; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: 1.1; margin: 0 0 1rem; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; margin: 0 0 1rem; }
+h3 { margin: 0 0 .4rem; }
+p { max-width: 42rem; }
+.portada { background: url(arriba.svg) top / 100% auto no-repeat; padding-top: 18vw; }
+.portada > div { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; align-items: center; }
+.portada img { width: 100%; max-height: 20rem; object-fit: contain; }
+.boton { display: inline-block; padding: .7rem 1.4rem; margin: .2rem .4rem .2rem 0; border-radius: 2rem; border: 2px solid var(--tinta); background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none; }
+.boton.claro { background: var(--verde); color: var(--tinta); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; padding: 0; margin: 1.5rem 0 0; list-style: none; }
+.rejilla > * { background: #fff; border: 3px solid var(--verde); border-radius: 1rem; padding: 1.3rem; }
+.rejilla > .suave { background: var(--claro); }
+.rejilla p { margin: 0 0 .8rem; }
+.dato { display: block; font-size: 1.15rem; overflow-wrap: anywhere; }
+.codigo { position: relative; width: fit-content; padding: .3rem 1.2rem; margin-bottom: 1.4rem; font-size: 2.2rem; line-height: 1.2; background: var(--verde); border: 4px solid var(--tinta); border-radius: 1rem; } /* bocadillo del cartel */
+.codigo::after { content: ""; position: absolute; left: 1.2rem; bottom: -1.05rem; width: 1.3rem; height: 1.1rem; background: linear-gradient(to bottom right, var(--verde) 42%, var(--tinta) 43% 58%, transparent 59%); border-left: 4px solid var(--tinta); }
+.gracias { display: block; width: 14rem; margin: 2.5rem auto 0; }
+button { font: inherit; font-size: .95rem; padding: .35rem 1rem; border: 2px solid var(--tinta); border-radius: 2rem; background: #fff; color: var(--tinta); cursor: pointer; }
+:focus-visible { outline: 3px solid var(--oscuro); outline-offset: 2px; }
+footer { background: url(abajo.svg) bottom / 100% 100% no-repeat; }
+footer a { color: inherit; }
+footer > div { padding-block: 11rem 1.5rem; }
+@media (max-width: 40rem) { .portada > div { grid-template-columns: 1fr; } .portada img { max-height: 13rem; } }
+</style>
+</head>
+<body>
+<header><div>
+  <a class="marca" href="#inicio">7 Vidas Coín</a>
+  <nav><a href="#cer">Qué hacemos</a><a href="#adopta">Adopta</a><a href="#dona">Dona</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<main>
+<section class="portada" id="inicio"><div>
+  <div>
+    <h1>Cuidamos de los gatos callejeros de Coín</h1>
+    <p>Somos una asociación sin ánimo de lucro. Rescatamos gatos de la calle, los cuidamos y les buscamos un hogar.</p>
+    <p><a class="boton" href="#dona">Quiero ayudar</a> <a class="boton claro" href="#adopta">Quiero adoptar</a></p>
+  </div>
+  <img src="logo.png" width="540" height="632" alt="Dibujo de un gato dentro de una casa con un corazón">
+</div></section>
+
+<section id="cer"><div>
+  <h2>El método CER</h2>
+  <p>Es la forma ética de cuidar las colonias: los gatos viven más sanos y dejan de nacer camadas en la calle.</p>
+  <ol class="rejilla">
+    <li class="suave"><h3>1. Captura</h3><p>Recogemos al gato con cuidado, usando jaulas trampa que no le hacen daño.</p></li>
+    <li class="suave"><h3>2. Esterilización</h3><p>Un veterinario lo esteriliza y revisa su salud.</p></li>
+    <li class="suave"><h3>3. Retorno</h3><p>Vuelve a su colonia, donde se le sigue cuidando.</p></li>
+  </ol>
+</div></section>
+
+<section id="adopta"><div>
+  <h2>Adopta</h2>
+  <p>Los gatos que buscan casa salen en nuestro Instagram. Si te gusta alguno, o quieres que te ayudemos a elegir, escríbenos y te contamos cómo es la adopción.</p>
+  <p><a class="boton" href="https://www.instagram.com/7vidascoin" target="_blank" rel="noopener">Ver gatos en Instagram</a>
+     <a class="boton claro" href="mailto:asociacionfelina7vidascoin@gmail.com?subject=Quiero%20adoptar">Escribir para adoptar</a></p>
+</div></section>
+
+<section id="dona"><div>
+  <h2>Dona</h2>
+  <p>Salvamos vidas, no solo de gatos. Cada euro ayuda a pagar la comida, el veterinario y las esterilizaciones de los animales que lo necesitan.</p>
+  <div class="rejilla">
+    <div><h3>Bizum</h3><p>En tu banco, entra en Bizum, elige hacer un donativo a una ONG y pon este código:</p><b class="dato codigo">12125</b><button data-copiar="12125">Copiar código</button></div>
+    <div><h3>Teaming</h3><p>Ayuda todos los meses con solo 1 €.</p><a class="boton" href="https://www.teaming.net/asociacionfelina7vidascoin" target="_blank" rel="noopener">Unirme por 1 € al mes</a></div>
+    <div><h3>PayPal</h3><p><span class="dato">asociacionfelina7vidascoin@gmail.com</span></p><a class="boton" href="https://www.paypal.com/donate/?business=asociacionfelina7vidascoin%40gmail.com&amp;currency_code=EUR" target="_blank" rel="noopener">Donar con PayPal</a></div>
+    <div><h3>Transferencia</h3><p><b class="dato">ES05 2103 3012 0900 3002 6445</b>Unicaja · BIC UCJAES2M</p><button data-copiar="ES0521033012090030026445">Copiar IBAN</button></div>
+  </div>
+  <img class="gracias" src="gracias.jpg" width="298" height="266" alt="Gracias">
+</div></section>
+
+<section id="contacto"><div>
+  <h2>Contacto</h2>
+  <p>¿Quieres ser voluntario, adoptar o hacernos una pregunta?</p>
+  <p>Teléfono: <a href="tel:+34613258146">613 258 146</a><br>
+     Correo: <a class="dato" style="display:inline" href="mailto:asociacionfelina7vidascoin@gmail.com">asociacionfelina7vidascoin@gmail.com</a><br>
+     <a href="https://www.instagram.com/7vidascoin" target="_blank" rel="noopener">Instagram</a> ·
+     <a href="https://www.facebook.com/profile.php?id=61569861337441" target="_blank" rel="noopener">Facebook</a></p>
+</div></section>
+</main>
+
+<footer><div>Asociación Felina 7 Vidas Coín · Coín (Málaga) · <a href="https://asociacionfelina7vidascoin.org/privacy-policy">Política de privacidad</a></div></footer>
+
+<script>
+for (const b of document.querySelectorAll('[data-copiar]')) {
+  b.onclick = () => navigator.clipboard.writeText(b.dataset.copiar).then(() => (b.textContent = 'Copiado'));
+}
+</script>
+</body>
+</html>

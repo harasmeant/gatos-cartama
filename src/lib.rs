@@ -3,6 +3,25 @@
 
 use std::cell::RefCell;
 
+mod ordena;
+mod salto;
+mod sudoku;
+mod teclas;
+
+/// xorshift32: basta para un juego. La semilla no puede ser 0.
+fn xorshift(x: &mut u32) -> u32 {
+    *x ^= *x << 13;
+    *x ^= *x >> 17;
+    *x ^= *x << 5;
+    *x
+}
+
+fn barajar<T>(v: &mut [T], semilla: &mut u32) {
+    for i in (1..v.len()).rev() {
+        v.swap(i, xorshift(semilla) as usize % (i + 1));
+    }
+}
+
 pub const LADO: usize = 8;
 pub const TIPOS: u32 = 5; // el JS decide el dibujo de cada tipo
 pub const MOVIMIENTOS: u32 = 25;
@@ -35,13 +54,7 @@ impl Juego {
     }
 
     fn azar(&mut self) -> u32 {
-        // xorshift32: basta para un juego
-        let mut x = self.semilla;
-        x ^= x << 13;
-        x ^= x >> 17;
-        x ^= x << 5;
-        self.semilla = x;
-        x % TIPOS
+        xorshift(&mut self.semilla) % TIPOS
     }
 
     pub fn coincidencias(&self) -> [bool; N] {
