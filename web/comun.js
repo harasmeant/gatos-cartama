@@ -5,9 +5,12 @@ export const $ = (s) => document.querySelector(s);
 export const w = (await WebAssembly.instantiateStreaming(fetch('tres_bigotes.wasm'))).instance.exports;
 export const semilla = () => (Math.random() * 2 ** 32) >>> 0;
 
+// shortcut: modo de pruebas (abrir con ?dev): energía sin límite y sin anuncios. QUITAR antes de difundir la app.
+const DEV = new URLSearchParams(location.search).has('dev');
+
 export function cambiar(cuanto) {
   sumar(cuanto);
-  $('#energia').textContent = energia();
+  $('#energia').textContent = DEV ? '∞' : energia();
 }
 cambiar(0);
 
@@ -16,13 +19,13 @@ export function partida() {
   let pagada = false;
   return {
     puede() {
-      const si = pagada || energia() > 0;
+      const si = DEV || pagada || energia() > 0;
       $('#cartel').hidden = si;
       if (!si) sinEnergia();
       return si;
     },
     pagar() {
-      if (!pagada) cambiar(-1);
+      if (!pagada && !DEV) cambiar(-1);
       pagada = true;
     },
   };
@@ -73,5 +76,5 @@ function sinEnergia() {
 
 /** Anuncio automático entre jugadas. Google decide si toca enseñarlo (limita la frecuencia). */
 export function anuncioAutomatico(nombre) {
-  if (CLIENTE) window.adsbygoogle.push({ type: 'next', name: nombre, beforeAd() {}, afterAd() {} });
+  if (CLIENTE && !DEV) window.adsbygoogle.push({ type: 'next', name: nombre, beforeAd() {}, afterAd() {} });
 }

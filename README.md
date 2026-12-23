@@ -74,6 +74,10 @@ Editar `web/animales.json`:
 - **Catálogo**: ¿quién lo actualiza? Lo más simple: un fichero JSON / hoja de cálculo que la asociación edite.
 - **Legal**: nombre y CIF de la asociación visibles, política de privacidad (RGPD) si hay anuncios o formularios.
 
+## Antes de difundir la app
+
+- **Quitar el modo de pruebas** (`?dev`): borrar `DEV` y sus usos en `web/comun.js`.
+
 ## Por confirmar con la asociación
 
 - Logo original (el permiso por escrito ya está).
