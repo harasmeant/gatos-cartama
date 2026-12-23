@@ -1,64 +1,22 @@
-// Capa web: navegación, dibujo del tablero (la lógica está en Rust → tres_bigotes.wasm),
-// catálogo de adopción y donaciones.
-const DIBUJO = ['🐱', '🐟', '🧶', '🐭', '🥛'];
-const $ = (s) => document.querySelector(s);
+// Navegación, catálogo de adopción y donaciones. Cada juego tiene su módulo y su lógica en Rust (tres_bigotes.wasm).
+import { $, cambiar } from './comun.js';
+import './tres.js';
+import './sudoku.js';
+import './salto.js';
+import './teclas.js';
+import './ordena.js';
 
 // --- Navegación por pestañas ---
 function mostrar() {
   const id = location.hash.slice(1) || 'jugar';
   for (const s of document.querySelectorAll('main section')) s.hidden = s.id !== id;
-  for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', a.hash === '#' + id);
+  const juego = $('#' + id)?.classList.contains('juego');
+  $('#barra').hidden = !juego && id !== 'jugar';
+  $('#cartel').hidden = true;
+  for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', a.hash === (juego ? '#jugar' : '#' + id));
 }
 addEventListener('hashchange', mostrar);
 mostrar();
-
-// --- Juego ---
-const { instance } = await WebAssembly.instantiateStreaming(fetch('tres_bigotes.wasm'));
-const w = instance.exports;
-const LADO = w.lado();
-let elegida = null;
-
-const tablero = $('#tablero');
-for (let i = 0; i < LADO * LADO; i++) {
-  const b = document.createElement('button');
-  b.onclick = () => tocar(i);
-  tablero.append(b);
-}
-
-function pintar() {
-  tablero.querySelectorAll('button').forEach((b, i) => {
-    b.textContent = DIBUJO[w.ficha(i)];
-    b.setAttribute('aria-label', `Fila ${Math.floor(i / LADO) + 1}, columna ${i % LADO + 1}`);
-    b.setAttribute('aria-pressed', i === elegida);
-  });
-  $('#puntos').textContent = w.puntos();
-  $('#quedan').textContent = w.quedan();
-  const fin = w.quedan() === 0;
-  $('#fin').hidden = !fin;
-  if (fin) {
-    const record = Math.max(w.puntos(), +localStorage.record || 0);
-    localStorage.record = record;
-    $('#fin').textContent = `¡Fin! ${w.puntos()} puntos (récord: ${record}).`;
-  }
-}
-
-function tocar(i) {
-  if (elegida === null) elegida = i;
-  else if (elegida === i) elegida = null;
-  else {
-    const ok = w.intercambiar(elegida, i);
-    elegida = ok ? null : i; // si no vale, la nueva ficha queda elegida
-  }
-  pintar();
-}
-
-function nueva() {
-  w.iniciar((Math.random() * 2 ** 32) >>> 0);
-  elegida = null;
-  pintar();
-}
-$('#nueva').onclick = nueva;
-nueva();
 
 // --- Adopción: la asociación edita animales.json ---
 fetch('animales.json').then((r) => r.json()).then((lista) => {
@@ -76,6 +34,15 @@ fetch('animales.json').then((r) => r.json()).then((lista) => {
 });
 
 // --- Donar ---
-$('#copiar').onclick = () => navigator.clipboard.writeText('12125').then(() => ($('#copiar').textContent = 'Copiado'));
+for (const b of document.querySelectorAll('[data-copiar]')) {
+  b.onclick = () => navigator.clipboard.writeText(b.dataset.copiar).then(() => (b.textContent = 'Copiado'));
+}
+
+// shortcut: se fía de quien dona (Bizum y PayPal no avisan a la app), comprobarlo exigiría un servidor.
+$('#donado').onclick = () => {
+  cambiar(10);
+  $('#donado').hidden = true; // una vez por visita
+  $('#gracias').innerHTML = '¡Gracias por salvar vidas! Tienes 10 energías más. <a href="#jugar">A jugar</a>';
+};
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

@@ -1,9 +1,9 @@
 {
-  "name": "Gatos Cártama",
-  "short_name": "Gatos Cártama",
+  "name": "7 Vidas Coín",
+  "short_name": "7 Vidas Coín",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fff8f0",
-  "theme_color": "#e07a2f",
-  "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "background_color": "#ffffff",
+  "theme_color": "#a9cdb3",
+  "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }, { "src": "icono.png", "sizes": "512x512", "type": "image/png" }]
 }
