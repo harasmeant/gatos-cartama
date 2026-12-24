@@ -13,6 +13,8 @@ nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: 
 nav a { flex: 1; text-align: center; padding: 1rem 0; text-decoration: none; color: #333; }
 nav a[aria-current] { color: var(--enlace); font-weight: bold; }
 button { font: inherit; padding: .5rem 1rem; border: 2px solid var(--tinta); border-radius: .7rem; background: var(--verde); color: var(--tinta); cursor: pointer; }
+/* tocar rápido no hace zoom ni selecciona texto; pellizcar sigue funcionando */
+.juego { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .marcador { display: flex; justify-content: space-between; }
 #tablero { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-bottom: 1rem; }
 #tablero button { aspect-ratio: 1; padding: 0; font-size: clamp(1.1rem, 6vw, 2rem); background: var(--claro); border: 0; }
@@ -31,7 +33,7 @@ button { font: inherit; padding: .5rem 1rem; border: 2px solid var(--tinta); bor
 .menu { list-style: none; padding: 0; }
 .menu a, .menu button { display: block; width: 100%; text-align: left; padding: .8rem 1rem; margin-bottom: .6rem; border: 2px solid var(--verde); border-radius: .7rem; background: #fff; color: var(--tinta); text-decoration: none; }
 .menu a b { display: block; color: var(--enlace); }
-canvas { display: block; width: 100%; max-width: 24rem; margin: auto; border-radius: .7rem; touch-action: manipulation; }
+canvas { display: block; width: 100%; max-width: 24rem; margin: auto; border-radius: .7rem; }
 
 /* cabeza de gato del color --c */
 .gato { position: relative; isolation: isolate; color: #222; font-weight: bold; }
