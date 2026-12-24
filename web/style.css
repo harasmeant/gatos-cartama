@@ -19,6 +19,19 @@ button { font: inherit; padding: .5rem 1rem; border: 2px solid var(--tinta); bor
 #tablero { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-bottom: 1rem; }
 #tablero button { aspect-ratio: 1; padding: 0; font-size: clamp(1.1rem, 6vw, 2rem); background: var(--claro); border: 0; }
 #tablero button[aria-pressed="true"] { outline: 3px solid var(--tinta); background: var(--medio); }
+#tablero span { display: block; }
+#tablero.cae { overflow: hidden; } /* las nuevas asoman por el borde de arriba */
+#tablero .explota { position: relative; z-index: 1; background: #ffe08a; }
+#tablero .explota span { animation: explota .45s both; }
+#tablero .explota::after { content: ""; position: absolute; inset: 0; margin: auto; width: .45rem; height: .45rem; border-radius: 50%; color: #e88a3a; animation: chispas .45s .12s ease-out both; }
+@keyframes explota { 40% { transform: scale(1.6); } 100% { transform: scale(0); } }
+@keyframes chispas {
+  from { opacity: 1; box-shadow: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { opacity: 0; box-shadow: 0 -2.2rem, 1.6rem -1.6rem #ffd54a, 2.2rem 0, 1.6rem 1.6rem #ffd54a, 0 2.2rem, -1.6rem 1.6rem #ffd54a, -2.2rem 0, -1.6rem -1.6rem #ffd54a; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tablero .explota span, #tablero .explota::after { animation: none; }
+}
 #fin { font-weight: bold; }
 .cartel { background: #fff; border: 3px solid var(--verde); border-radius: .7rem; padding: 0 1rem 1rem; margin-bottom: 1rem; text-align: center; }
 .codigo { position: relative; display: inline-block; padding: .2rem 1rem; margin: .3rem .5rem 1rem 0; font-size: 1.6rem; background: var(--verde); border: 3px solid var(--tinta); border-radius: .8rem; } /* bocadillo del cartel */

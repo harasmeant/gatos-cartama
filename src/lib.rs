@@ -32,12 +32,13 @@ pub struct Juego {
     pub g: [u32; N],
     pub puntos: u32,
     pub quedan: u32,
+    combo: u32,
     semilla: u32,
 }
 
 impl Juego {
     pub fn nuevo(semilla: u32) -> Self {
-        let mut j = Juego { g: [0; N], puntos: 0, quedan: MOVIMIENTOS, semilla: semilla.max(1) };
+        let mut j = Juego { g: [0; N], puntos: 0, quedan: MOVIMIENTOS, combo: 1, semilla: semilla.max(1) };
         for i in 0..N {
             // no empezar con líneas de tres ya hechas
             loop {
@@ -94,30 +95,32 @@ impl Juego {
         }
     }
 
-    /// Intercambia a y b. Devuelve los puntos ganados; 0 si la jugada no vale.
-    pub fn jugar(&mut self, a: usize, b: usize) -> u32 {
+    /// Intercambia a y b si hace línea. Las líneas se quitan después, con `paso`.
+    pub fn jugar(&mut self, a: usize, b: usize) -> bool {
         let vecinos = (a.abs_diff(b) == 1 && a / LADO == b / LADO) || a.abs_diff(b) == LADO;
         if self.quedan == 0 || a >= N || b >= N || !vecinos {
-            return 0;
+            return false;
         }
         self.g.swap(a, b);
-        let mut fuera = self.coincidencias();
-        if !fuera.contains(&true) {
+        if !self.coincidencias().contains(&true) {
             self.g.swap(a, b);
-            return 0;
+            return false;
         }
-        let (mut ganados, mut combo) = (0, 1);
-        while fuera.contains(&true) {
-            for i in (0..N).filter(|&i| fuera[i]) {
-                self.g[i] = HUECO;
-            }
-            ganados += fuera.iter().filter(|&&x| x).count() as u32 * 10 * combo;
-            combo += 1;
-            self.caer();
-            fuera = self.coincidencias();
-        }
-        self.puntos += ganados;
         self.quedan -= 1;
+        self.combo = 1;
+        true
+    }
+
+    /// Quita las líneas que haya y deja caer el resto. Devuelve los puntos ganados; 0 si no había.
+    pub fn paso(&mut self) -> u32 {
+        let fuera = self.coincidencias();
+        for i in (0..N).filter(|&i| fuera[i]) {
+            self.g[i] = HUECO;
+        }
+        self.caer();
+        let ganados = fuera.iter().filter(|&&x| x).count() as u32 * 10 * self.combo;
+        self.combo += 1; // cada cadena vale más que la anterior
+        self.puntos += ganados;
         ganados
     }
 }
@@ -133,7 +136,16 @@ pub extern "C" fn iniciar(semilla: u32) {
 }
 #[no_mangle]
 pub extern "C" fn intercambiar(a: u32, b: u32) -> u32 {
-    JUEGO.with(|j| j.borrow_mut().jugar(a as usize, b as usize))
+    JUEGO.with(|j| j.borrow_mut().jugar(a as usize, b as usize)) as u32
+}
+/// 1 si la ficha está en una línea y va a desaparecer en el próximo `paso`.
+#[no_mangle]
+pub extern "C" fn marcada(i: u32) -> u32 {
+    JUEGO.with(|j| j.borrow().coincidencias()[i as usize % N]) as u32
+}
+#[no_mangle]
+pub extern "C" fn paso() -> u32 {
+    JUEGO.with(|j| j.borrow_mut().paso())
 }
 #[no_mangle]
 pub extern "C" fn ficha(i: u32) -> u32 {
@@ -160,8 +172,8 @@ mod tests {
         for a in 0..N {
             for b in [a + 1, a + LADO] {
                 if b < N && (b != a + 1 || a % LADO + 1 < LADO) {
-                    let mut t = Juego { g: j.g, puntos: 0, quedan: 1, semilla: 1 };
-                    if t.jugar(a, b) > 0 {
+                    let mut t = Juego { g: j.g, puntos: 0, quedan: 1, combo: 1, semilla: 1 };
+                    if t.jugar(a, b) {
                         return Some((a, b));
                     }
                 }
@@ -181,8 +193,8 @@ mod tests {
     fn jugada_invalida_no_cambia_nada() {
         let mut j = Juego::nuevo(7);
         let antes = j.g;
-        assert_eq!(j.jugar(0, 9), 0); // diagonal
-        assert_eq!(j.jugar(7, 8), 0); // cruza de fila
+        assert!(!j.jugar(0, 9)); // diagonal
+        assert!(!j.jugar(7, 8)); // cruza de fila
         assert_eq!(j.g, antes);
         assert_eq!(j.quedan, MOVIMIENTOS);
     }
@@ -192,7 +204,9 @@ mod tests {
         let mut j = Juego::nuevo(42);
         while j.quedan > 0 {
             let Some((a, b)) = alguna_jugada(&j) else { break };
-            assert!(j.jugar(a, b) >= 30);
+            assert!(j.jugar(a, b));
+            assert!(j.paso() >= 30);
+            while j.paso() > 0 {}
             assert!(!j.coincidencias().contains(&true), "quedan líneas sin resolver");
             assert!(j.g.iter().all(|&v| v < TIPOS), "quedan huecos");
         }
